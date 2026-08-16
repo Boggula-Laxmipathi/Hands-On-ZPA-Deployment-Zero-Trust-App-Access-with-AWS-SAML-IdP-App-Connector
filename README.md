@@ -46,21 +46,23 @@ A hands-on implementation where I set up Zero Trust Network Access (ZTNA) using 
 
 No Inbound Attack Surface: The App Connector only dials outbound over TLS (port 443) through the AWS NAT Gateway to the Zscaler Broker. No inbound firewall ports or public IPs are assigned to the backend.
 Identity-First Access: Traffic is brokered only after successful SAML 2.0 authentication and authorization group checks.
-Granular Application Segmentation: Access is restricted specifically to app.internal.corp:80 rather than routing users onto the entire AWS VPC subnet.
-⚙️ What I Built & Configured
+### Granular Application Segmentation:
+ Access is restricted specifically to app.internal.corp:80 rather than routing users onto the entire AWS VPC subnet.
+### What I Built & Configured
 AWS Networking: Deployed a custom VPC with multi-tier subnets, Route Tables, an Internet Gateway, and a NAT Gateway for secure outbound egress.
-Security Group Hardening:
+### Security Group Hardening:
 App Connector SG: Allowed None on Inbound; allowed Outbound TCP 443 (to Zscaler cloud) and TCP 80 (to App tier).
 NGINX App SG: Locked down Inbound TCP 80 to accept connections only originating from the App Connector's internal IP.
 Internal DNS: Mapped internal domain name app.internal.corp to resolve internally across instances without public DNS exposure.
-SAML 2.0 IdP Integration: Configured an Identity Provider federation in ZPA to parse user identity and group memberships before granting application access.
-ZPA Policy Build:
-Created the App Connector Group and assigned geographical and DNS settings.
+### SAML 2.0 IdP Integration:
+ Configured an Identity Provider federation in ZPA to parse user identity and group memberships before granting application access.
+### ZPA Policy Build:
+Created the App Connector Group and assigned geographical and ### DNS settings.
 Defined Server Groups and linked the backend NGINX server.
 Configured Application Segments for app.internal.corp:80.
 Wrote Access Policies restricting access exclusively to authenticated SAML engineering groups.
 Configured Client Forwarding rules and Session Timeout policies (12h re-auth, 30m idle timeout).
-🚀 Practical Implementation Steps
+### Practical Implementation Steps
 1. NGINX Backend Server Setup (Private Subnet)
 # Install and launch web service
 sudo yum update -y
