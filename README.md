@@ -69,7 +69,8 @@ sudo yum update -y
 sudo yum install -y nginx
 sudo systemctl enable --now nginx
 
-# Deploy test web application
+### Deploy test web application
+
 echo "<h1>ZPA Protected Internal Web Service</h1>" | sudo tee /usr/share/nginx/html/index.html
 
 # Verify service is listening locally on port 80
