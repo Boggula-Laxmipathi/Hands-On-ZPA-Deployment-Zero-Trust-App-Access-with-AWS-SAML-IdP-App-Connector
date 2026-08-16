@@ -42,7 +42,8 @@ A hands-on implementation where I set up Zero Trust Network Access (ZTNA) using 
 +-------------------------------------------------------------------------------------+
 
 ```
-Core Architecture Logic
+### Core Architecture Logic
+
 No Inbound Attack Surface: The App Connector only dials outbound over TLS (port 443) through the AWS NAT Gateway to the Zscaler Broker. No inbound firewall ports or public IPs are assigned to the backend.
 Identity-First Access: Traffic is brokered only after successful SAML 2.0 authentication and authorization group checks.
 Granular Application Segmentation: Access is restricted specifically to app.internal.corp:80 rather than routing users onto the entire AWS VPC subnet.
@@ -109,7 +110,8 @@ Test 3: Connector Outbound TLS Session Check
 # Verify active outbound control connection to Zscaler Cloud Broker
 ss -antp | grep 443
 
-Skills & Tools Demonstrated
+### Skills & Tools Demonstrated
+
 Zero Trust & Identity: Zscaler Private Access (ZPA), SAML 2.0 IdP Integration, Identity-Based Access Control, App Connector Lifecycle, ZTNA Architecture, Zero Inbound Attack Surface.
 Cloud & Networking: Amazon AWS (EC2, VPC, Route Tables, NAT Gateways, Security Groups), DNS Resolution, TCP/IP.
 Systems & Web Services: Red Hat Enterprise Linux / Amazon Linux, NGINX Web Server, Systemd, Linux Service Troubleshooting.
